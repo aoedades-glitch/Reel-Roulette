@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reel Roulette — Your Movie Shelf</title>
+<style>
+:root{--bg:#090b10;--panel:#121722;--panel2:#1a2230;--text:#f5f6fa;--muted:#9ba5b5;--red:#e50914;--line:#283244;--gold:#f4c56a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#25202b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;font-weight:700;background:var(--red);color:white}button.secondary{background:#252e3d;color:#eef2f8;border:1px solid #354156}button.ghost{background:transparent;border:1px solid #394456;color:#dce2eb}button:disabled{opacity:.45;cursor:not-allowed}
+header{position:sticky;top:0;z-index:5;background:#090b10eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12;padding:15px clamp(16px,4vw,56px);display:flex;align-items:center;gap:26px}
+.brand{font-size:21px;font-weight:950;letter-spacing:-1px;white-space:nowrap}.brand span{color:var(--red)}nav{display:flex;gap:8px;flex:1}nav button{background:transparent;color:var(--muted);padding:8px 12px}nav button.active,nav button:hover{color:white;background:#ffffff10}.top-actions{display:flex;gap:8px}
+main{max-width:1240px;margin:auto;padding:30px clamp(16px,4vw,56px) 70px}.hero{min-height:255px;border-radius:20px;padding:clamp(24px,5vw,52px);background:linear-gradient(100deg,#111722 5%,#111722d9 48%,#11172255),linear-gradient(135deg,#6b1c27,#182b45 70%,#111722);border:1px solid #ffffff16;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden}.eyebrow{color:#ff7278;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:900}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.03;letter-spacing:-2px;margin:9px 0 12px;max-width:650px}.hero p{color:#c0c7d2;max-width:520px;margin:0 0 20px}.hero-mark{font-size:clamp(90px,16vw,170px);filter:drop-shadow(0 16px 24px #0008);opacity:.9}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:32px 0 15px}.section-head h2{margin:0;font-size:22px;letter-spacing:-.5px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{background:var(--panel);border:1px solid var(--line);padding:15px 18px;border-radius:13px}.stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.toolbar input,.toolbar select,.field input,.field textarea,.field select{background:#0c111a;border:1px solid #303b4d;color:white;border-radius:9px;padding:11px 12px;outline:none;width:100%}.toolbar input{max-width:290px}.toolbar select{width:auto}.toolbar input:focus,.field input:focus,.field textarea:focus{border-color:#e50914}
+.movie-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px}.movie-card{min-width:0;cursor:pointer;position:relative}.poster{aspect-ratio:2/3;background:linear-gradient(145deg,#252e3c,#111722);border-radius:10px;overflow:hidden;border:1px solid #ffffff16;position:relative;box-shadow:0 8px 22px #0005}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster .placeholder{height:100%;display:grid;place-items:center;text-align:center;padding:14px;color:#aeb8c8;font-size:14px;font-weight:800}.movie-card:hover .poster{transform:translateY(-4px);transition:.2s;box-shadow:0 14px 28px #0008}.movie-card h3{font-size:14px;line-height:1.25;margin:9px 0 3px}.movie-card small{color:var(--muted)}.card-badge{position:absolute;top:8px;left:8px;background:#090b10dd;border-radius:5px;padding:4px 7px;font-size:10px;font-weight:800}.empty{border:1px dashed #394456;border-radius:15px;padding:30px;text-align:center;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;color:#c4ccd8;font-size:12px;font-weight:800;margin:0 0 6px}.field.full{grid-column:1/-1}.field textarea{min-height:86px;resize:vertical}.inline{display:flex;gap:9px;align-items:center}.inline>*{flex:1}.hint{font-size:12px;color:var(--muted);margin-top:8px}.hidden{display:none!important}
+.overlay{position:fixed;inset:0;background:#000b;z-index:20;display:none;overflow:auto;padding:24px}.overlay.show{display:block}.modal{max-width:850px;margin:3vh auto;background:#111722;border:1px solid #344052;border-radius:18px;overflow:hidden;box-shadow:0 25px 90px #000b}.modal-top{display:flex;justify-content:flex-end;padding:12px 14px 0}.modal-body{display:grid;grid-template-columns:230px 1fr;gap:25px;padding:15px 28px 30px}.modal-poster{width:100%;border-radius:10px;aspect-ratio:2/3;object-fit:cover;background:#202a38}.modal h2{font-size:30px;line-height:1.1;margin:0 0 6px}.meta-line{color:var(--muted);font-size:13px;margin-bottom:15px}.rating-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.rating-pill{background:#202a38;border:1px solid #344052;border-radius:8px;padding:8px 10px;font-size:12px}.rating-pill b{color:var(--gold);margin-right:5px}.detail-block{margin-top:16px}.detail-block h4{margin:0 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#aab4c3}.detail-block p{margin:0;color:#d8dee8}.personal{background:#0b1018;border:1px solid #2b3648;border-radius:12px;padding:14px;margin-top:18px}.personal-grid{display:grid;grid-template-columns:130px 1fr;gap:12px}.stars{color:var(--gold);font-size:19px;letter-spacing:2px}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f4f5f7;color:#111;padding:11px 16px;border-radius:9px;z-index:50;display:none;font-weight:700;box-shadow:0 8px 30px #0008}
+footer{text-align:center;color:#697487;font-size:11px;margin-top:40px}
+@media(max-width:650px){header{gap:10px;flex-wrap:wrap}.brand{font-size:18px}nav{order:3;width:100%;flex-basis:100%}nav button{flex:1}.top-actions{margin-left:auto}.hero-mark{display:none}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:20px}.movie-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.modal-body{grid-template-columns:105px 1fr;gap:14px;padding:12px 16px 22px}.modal h2{font-size:23px}.personal-grid{grid-template-columns:1fr}.overlay{padding:10px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">REEL<span>ROULETTE</span></div>
+  <nav>
+    <button class="active" data-tab="discover">Discover</button>
+    <button data-tab="library">My Library</button>
+    <button data-tab="add">Add Movies</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+  <div class="top-actions"><button class="secondary" id="quickAdd">＋ Add</button></div>
+</header>
+<main>
+  <section id="tab-discover">
+    <div class="hero">
+      <div><div class="eyebrow">Your next movie night starts here</div><h1>Too many movies.<br>One random choice.</h1><p>Build your watchlist, let fate choose your next film, and keep every finished watch in your personal movie library.</p><button id="pickBtn">🎲 Pick a movie</button></div>
+      <div class="hero-mark">▶</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="watchlistCount">0</strong><span>Movies to watch</span></div>
+      <div class="stat"><strong id="watchedCount">0</strong><span>Movies watched</span></div>
+      <div class="stat"><strong id="avgRating">—</strong><span>Your average rating</span></div>
+    </div>
+    <div class="section-head"><div><div class="eyebrow">Up next</div><h2>Your watchlist</h2></div><button class="ghost" data-goto="add">Manage movies</button></div>
+    <div id="discoverGrid" class="movie-grid"></div>
+  </section>
+
+  <section id="tab-library" class="hidden">
+    <div class="section-head"><div><div class="eyebrow">Your personal collection</div><h2>Movie Library</h2><div class="muted">Every film you've finished watching.</div></div></div>
+    <div class="toolbar"><input id="librarySearch" placeholder="Search your library…"><select id="librarySort"><option value="recent">Recently watched</option><option value="title">Title A–Z</option><option value="rating">Your rating</option><option value="year">Release year</option></select></div>
+    <div style="height:18px"></div><div id="libraryGrid" class="movie-grid"></div>
+  </section>
+
+  <section id="tab-add" class="hidden">
+    <div class="section-head"><div><div class="eyebrow">Grow your watchlist</div><h2>Add movies</h2><div class="muted">Add titles one at a time or import a list.</div></div></div>
+    <div class="panel">
+      <h3 style="margin-top:0">Add a movie</h3>
+      <div class="form-grid">
+        <div class="field full"><label>Movie title</label><div class="inline"><input id="movieTitle" placeholder="e.g. The Grand Budapest Hotel"><button id="searchAdd">Find & add</button></div></div>
+        <div class="field full"><label>Or add without looking it up</label><div class="inline"><input id="plainTitle" placeholder="Movie title"><button class="secondary" id="plainAdd">Add title</button></div></div>
+      </div>
+      <p class="hint">For automatic posters and movie information, add your TMDB API key in Settings. You can still keep a title-only list without it.</p>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3 style="margin-top:0">Import a movie list</h3>
+      <p class="muted" style="margin-top:0">Upload a .txt or .csv file. Put one movie title per line, or use a CSV with a column named <b>title</b>. Duplicate titles are skipped.</p>
+      <input type="file" id="importFile" accept=".txt,.csv,text/plain,text/csv">
+      <div class="hint">Your list is saved in this browser on this device.</div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3 style="margin-top:0">Your pending titles</h3><div id="pendingList" class="muted">No movies added yet.</div>
+    </div>
+  </section>
+
+  <section id="tab-settings" class="hidden">
+    <div class="section-head"><div><div class="eyebrow">Personalize your shelf</div><h2>Settings & data</h2></div></div>
+    <div class="panel">
+      <h3 style="margin-top:0">Automatic movie information</h3>
+      <p class="muted">This app uses The Movie Database (TMDB) to look up posters, release year, genres, director, cast and synopsis. TMDB is not Google, but provides a movie-focused catalogue. Your API key stays in this browser and is only used to request movie data from TMDB.</p>
+      <div class="field"><label>TMDB API Read Access Token</label><input id="tmdbKey" type="password" placeholder="Paste your TMDB API Read Access Token"></div>
+      <p class="hint">Get a free API key by creating an account at <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer" style="color:#ff777d">themoviedb.org</a>, then open Account Settings → API. Paste the long API Read Access Token here.</p>
+      <div class="field" style="margin-top:14px"><label>OMDb API key (optional, for IMDb and Rotten Tomatoes ratings)</label><input id="omdbKey" type="password" placeholder="Optional OMDb API key"></div>
+      <p class="hint">IMDb and Rotten Tomatoes scores are provided when OMDb has them. Without an OMDb key, those ratings show as unavailable. These are third-party sources, not Google Search results.</p>
+      <button id="saveSettings" style="margin-top:14px">Save settings</button>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3 style="margin-top:0">Backup your collection</h3><p class="muted">Export your watchlist and watched library as a JSON backup. Import it later on this browser or another device.</p>
+      <div class="inline"><button class="secondary" id="exportData">Export backup</button><label class="secondary" style="display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:700">Import backup<input type="file" id="backupFile" accept=".json" hidden></label></div>
+      <p class="hint">Clear all data is permanent for this browser. Export a backup first if you want to keep your collection.</p><button class="ghost" id="clearData">Clear all app data</button>
+    </div>
+  </section>
+  <footer>REEL ROULETTE · Your watchlist, your rules, your movie memories.</footer>
+</main>
+
+<div class="overlay" id="detailOverlay"><div class="modal"><div class="modal-top"><button class="ghost" id="closeModal">✕</button></div><div id="modalContent"></div></div></div>
+<div class="overlay" id="pickOverlay"><div class="modal" style="max-width:600px"><div class="modal-top"><button class="ghost" id="closePick">✕</button></div><div id="pickContent" style="padding:10px 28px 30px;text-align:center"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const STORE='reelRoulette_v1';
+let state=JSON.parse(localStorage.getItem(STORE)||'null')||{watchlist:[],watched:[],tmdbKey:'',omdbKey:''};
+const save=()=>localStorage.setItem(STORE,JSON.stringify(state));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2300)};
+const all=()=>[...state.watchlist,...state.watched];
+function switchTab(tab){document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.toggle('hidden',x.id!=='tab-'+tab));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));if(tab==='add')renderPending();if(tab==='library')renderLibrary()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>switchTab(b.dataset.goto));
+document.getElementById('quickAdd').onclick=()=>switchTab('add');
+function card(m,watched=false){return `<article class="movie-card" data-id="${esc(m.id)}"><div class="poster">${m.poster?`<img src="${esc(m.poster)}" loading="lazy" alt="">`:`<div class="placeholder">▶<br>${esc(m.title)}</div>`}${watched?`<span class="card-badge">✓ WATCHED</span>`:''}</div><h3>${esc(m.title)}</h3><small>${esc(m.year||'Year unknown')}${m.myRating?' · ★ '+m.myRating+'/10':''}</small></article>`}
+function bindCards(root){root.querySelectorAll('.movie-card').forEach(c=>c.onclick=()=>openMovie(c.dataset.id))}
+function render(){document.getElementById('watchlistCount').textContent=state.watchlist.length;document.getElementById('watchedCount').textContent=state.watched.length;let rated=state.watched.filter(x=>x.myRating);document.getElementById('avgRating').textContent=rated.length?(rated.reduce((a,x)=>a+Number(x.myRating),0)/rated.length).toFixed(1)+'/10':'—';let g=document.getElementById('discoverGrid');g.innerHTML=state.watchlist.length?state.watchlist.map(m=>card(m)).join(''):'<div class="empty" style="grid-column:1/-1">Your watchlist is empty. Add a few movies and let the picker decide movie night. 🍿</div>';bindCards(g);renderPending();renderLibrary()}
+function renderPending(){let p=document.getElementById('pendingList');if(!p)return;p.innerHTML=state.watchlist.length?state.watchlist.map(m=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #283244"><span>${esc(m.title)} ${m.year?'('+esc(m.year)+')':''}</span><button class="ghost" style="padding:5px 9px" data-remove="${esc(m.id)}">Remove</button></div>`).join(''):'No movies added yet.';p.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{state.watchlist=state.watchlist.filter(m=>m.id!==b.dataset.remove);save();render();toast('Removed from watchlist')})}
+function renderLibrary(){let g=document.getElementById('libraryGrid');if(!g)return;let q=(document.getElementById('librarySearch')?.value||'').toLowerCase(),sort=document.getElementById('librarySort')?.value||'recent';let arr=state.watched.filter(m=>m.title.toLowerCase().includes(q));arr.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='rating'?(b.myRating||0)-(a.myRating||0):sort==='year'?(b.year||0)-(a.year||0):(b.watchedAt||0)-(a.watchedAt||0));g.innerHTML=arr.length?arr.map(m=>card(m,true)).join(''):'<div class="empty" style="grid-column:1/-1">No watched movies here yet. When you finish a movie, mark it as watched and it will live here.</div>';bindCards(g)}
+document.getElementById('librarySearch').oninput=renderLibrary;document.getElementById('librarySort').onchange=renderLibrary;
+function id(){return 'm_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
+async function tmdb(path,params={}){if(!state.tmdbKey)throw Error('Add your TMDB API key in Settings first.');let u=new URL('https://api.themoviedb.org/3'+path);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));let r=await fetch(u,{headers:{Authorization:'Bearer '+state.tmdbKey,accept:'application/json'}});if(!r.ok)throw Error('TMDB lookup failed ('+r.status+'). Check your API token.');return r.json()}
+async function lookup(title){let data=await tmdb('/search/movie',{query:title,include_adult:'false',language:'en-US',page:1});let hit=data.results?.[0];if(!hit)throw Error('No matching movie found. Try a more specific title.');let d=await tmdb('/movie/'+hit.id,{append_to_response:'credits',language:'en-US'});let director=(d.credits?.crew||[]).find(x=>x.job==='Director')?.name||'Not listed';let cast=(d.credits?.cast||[]).slice(0,6).map(x=>x.name);return {tmdbId:d.id,title:d.title||title,year:d.release_date?d.release_date.slice(0,4):'',poster:d.poster_path?'https://image.tmdb.org/t/p/w500'+d.poster_path:'',genre:(d.genres||[]).map(x=>x.name).join(', '),director,cast,synopsis:d.overview||'No synopsis available.',tmdbRating:d.vote_average?d.vote_average.toFixed(1)+'/10':'N/A'}}
+async function enrichRatings(movie){if(!state.omdbKey)return movie;try{let u=new URL('https://www.omdbapi.com/');u.searchParams.set('apikey',state.omdbKey);u.searchParams.set('t',movie.title);if(movie.year)u.searchParams.set('y',movie.year);let r=await fetch(u);let d=await r.json();if(d.Response==='True'){movie.imdbRating=d.imdbRating||'N/A';movie.rtRating=(d.Ratings||[]).find(x=>x.Source==='Rotten Tomatoes')?.Value||'N/A'}else{movie.imdbRating='N/A';movie.rtRating='N/A'}}catch(e){movie.imdbRating='N/A';movie.rtRating='N/A'}return movie}
+async function addMovie(title){title=title.trim();if(!title)return;let duplicate=all().some(m=>m.title.toLowerCase()===title.toLowerCase());if(duplicate){toast('That movie is already in your collection');return}let m={id:id(),title,addedAt:Date.now()};if(state.tmdbKey){try{let found=await lookup(title);m={...m,...found};m=await enrichRatings(m)}catch(e){toast(e.message+' Added as a title-only entry.')}}state.watchlist.push(m);save();render();document.getElementById('movieTitle').value='';document.getElementById('plainTitle').value='';toast('Added to your watchlist')}
+document.getElementById('searchAdd').onclick=()=>addMovie(document.getElementById('movieTitle').value);
+document.getElementById('movieTitle').addEventListener('keydown',e=>{if(e.key==='Enter')addMovie(e.target.value)});
+document.getElementById('plainAdd').onclick=()=>addMovie(document.getElementById('plainTitle').value);
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;let text=await f.text();let lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(f.name.toLowerCase().endsWith('.csv')){let rows=lines.map(x=>x.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(v=>v.replace(/^"|"$/g,'').trim()));let head=rows.shift()||[];let ix=head.findIndex(x=>x.toLowerCase()==='title');lines=rows.map(r=>r[ix>=0?ix:0]).filter(Boolean)}else lines=lines.map(x=>x.replace(/^[-*•]\s*/,''));let added=0;for(let t of lines){if(!all().some(m=>m.title.toLowerCase()===t.toLowerCase())){state.watchlist.push({id:id(),title:t,addedAt:Date.now()});added++}}save();render();e.target.value='';toast(added+' movie(s) imported')};
+document.getElementById('pickBtn').onclick=()=>{if(!state.watchlist.length){toast('Add movies to your watchlist first');switchTab('add');return}let m=state.watchlist[Math.floor(Math.random()*state.watchlist.length)];document.getElementById('pickContent').innerHTML=`<div class="eyebrow">Tonight's movie is…</div><div style="font-size:55px;margin:10px">🎬</div>${m.poster?`<img src="${esc(m.poster)}" style="width:150px;border-radius:10px;box-shadow:0 12px 30px #0008">`:''}<h2 style="font-size:30px;margin:15px 0 4px">${esc(m.title)}</h2><div class="muted">${esc(m.year||'')}</div><div class="modal-actions" style="justify-content:center"><button id="pickDetails">Movie details</button><button class="secondary" id="pickAgain">Pick again</button></div>`;document.getElementById('pickOverlay').classList.add('show');document.getElementById('pickDetails').onclick=()=>{document.getElementById('pickOverlay').classList.remove('show');openMovie(m.id)};document.getElementById('pickAgain').onclick=()=>document.getElementById('pickBtn').click()};
+document.getElementById('closePick').onclick=()=>document.getElementById('pickOverlay').classList.remove('show');
+function openMovie(mid){let m=all().find(x=>x.id===mid);if(!m)return;let watched=state.watched.some(x=>x.id===mid);let cast=(m.cast||[]).join(', ')||'Not listed';document.getElementById('modalContent').innerHTML=`<div class="modal-body"><div>${m.poster?`<img class="modal-poster" src="${esc(m.poster)}" alt="Poster for ${esc(m.title)}">`:`<div class="modal-poster" style="display:grid;place-items:center;padding:12px;text-align:center">▶ ${esc(m.title)}</div>`}</div><div><div class="eyebrow">${watched?'In your library':'On your watchlist'}</div><h2>${esc(m.title)}</h2><div class="meta-line">${esc(m.year||'Year unavailable')} · ${esc(m.genre||'Genre unavailable')}</div><div class="rating-row"><div class="rating-pill"><b>IMDb</b>${esc(m.imdbRating||'Add OMDb key')}</div><div class="rating-pill"><b>Rotten Tomatoes</b>${esc(m.rtRating||'Add OMDb key')}</div><div class="rating-pill"><b>TMDB</b>${esc(m.tmdbRating||'N/A')}</div></div><div class="detail-block"><h4>Director</h4><p>${esc(m.director||'Not available')}</p></div><div class="detail-block"><h4>Main cast</h4><p>${esc(cast)}</p></div><div class="detail-block"><h4>Synopsis</h4><p>${esc(m.synopsis||'Synopsis unavailable. Add a TMDB key in Settings to fetch movie details.')}</p></div><div class="personal"><h4 style="margin:0 0 12px">Your movie notes</h4><div class="personal-grid"><div class="field"><label>My rating (1–10)</label><select id="myRating"><option value="">Not rated</option>${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${Number(m.myRating)===i+1?'selected':''}>${i+1}/10</option>`).join('')}</select></div><div class="field"><label>My review</label><textarea id="myReview" placeholder="What did you think?">${esc(m.myReview||'')}</textarea></div></div><div class="hint">Your rating and review are private notes saved in this browser.</div></div><div class="modal-actions"><button id="saveReview">Save review</button>${watched?`<button class="secondary" id="unwatch">Move to watchlist</button>`:`<button class="secondary" id="markWatched">✓ Mark as watched</button>`}<button class="ghost" id="deleteMovie">Delete</button></div></div></div>`;
+document.getElementById('detailOverlay').classList.add('show');
+document.getElementById('saveReview').onclick=()=>{m.myRating=document.getElementById('myRating').value?Number(document.getElementById('myRating').value):'';m.myReview=document.getElementById('myReview').value;save();render();toast('Your review has been saved')};
+let move=(toWatched)=>{if(toWatched){state.watchlist=state.watchlist.filter(x=>x.id!==mid);m.watchedAt=Date.now();state.watched.unshift(m)}else{state.watched=state.watched.filter(x=>x.id!==mid);delete m.watchedAt;state.watchlist.unshift(m)}save();render();document.getElementById('detailOverlay').classList.remove('show');toast(toWatched?'Added to your movie library':'Moved back to watchlist')};
+if(!watched)document.getElementById('markWatched').onclick=()=>{m.myRating=document.getElementById('myRating').value?Number(document.getElementById('myRating').value):'';m.myReview=document.getElementById('myReview').value;move(true)};else document.getElementById('unwatch').onclick=()=>move(false);
+document.getElementById('deleteMovie').onclick=()=>{if(confirm('Delete this movie and its review?')){state.watchlist=state.watchlist.filter(x=>x.id!==mid);state.watched=state.watched.filter(x=>x.id!==mid);save();render();document.getElementById('detailOverlay').classList.remove('show');toast('Movie deleted')}};
+}
+document.getElementById('closeModal').onclick=()=>document.getElementById('detailOverlay').classList.remove('show');
+document.getElementById('detailOverlay').onclick=e=>{if(e.target.id==='detailOverlay')e.currentTarget.classList.remove('show')};
+document.getElementById('saveSettings').onclick=()=>{state.tmdbKey=document.getElementById('tmdbKey').value.trim();state.omdbKey=document.getElementById('omdbKey').value.trim();save();toast('Settings saved')};
+document.getElementById('tmdbKey').value=state.tmdbKey;document.getElementById('omdbKey').value=state.omdbKey;
+document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='reel-roulette-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('backupFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.watchlist)||!Array.isArray(d.watched))throw Error();state=d;save();render();toast('Backup imported')}catch(err){toast('That backup file is not valid')}e.target.value=''};
+document.getElementById('clearData').onclick=()=>{if(confirm('This will permanently delete your watchlist, library, reviews and API settings from this browser. Continue?')){localStorage.removeItem(STORE);state={watchlist:[],watched:[],tmdbKey:'',omdbKey:''};document.getElementById('tmdbKey').value='';document.getElementById('omdbKey').value='';render();toast('App data cleared')}};
+render();
+</script>
+</body>
+</html>
